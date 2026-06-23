@@ -31,3 +31,18 @@ The platform utilizes a **Gateway-Pattern** to decouple client-facing applicatio
 ```bash
    git clone [https://github.com/VivekPrasad18/Scalable-API-Gateway.git](https://github.com/VivekPrasad18/Scalable-API-Gateway.git)
    cd Scalable-API-Gateway
+
+Install dependencies:
+
+```bash
+   pip install -r requirements.txt
+Run the Gateway:
+
+```bash
+   python api.py
+Access the dashboard at http://127.0.0.1:8000/.
+
+
+---
+
+With this README now finalized, you have two high-quality, documented projects in your portfolio.
