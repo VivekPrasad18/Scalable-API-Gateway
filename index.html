@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gateway Monitor | Live Traffic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glow { box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <span class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></span>
+                    API Gateway Monitor
+                </h1>
+                <p class="text-slate-400 text-sm">Cluster Status: <span class="text-green-400 font-mono">Operational</span></p>
+            </div>
+            <div class="text-right">
+                <p class="text-slate-500 text-xs uppercase tracking-wider">Uptime</p>
+                <p class="font-mono text-lg text-blue-400" id="uptime">00:00:00</p>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl glow">
+                <p class="text-slate-400 text-sm">Requests Processed</p>
+                <h2 class="text-4xl font-bold mt-2" id="req-count">0</h2>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <p class="text-slate-400 text-sm">Avg. Latency</p>
+                <h2 class="text-4xl font-bold mt-2" id="latency">0.0ms</h2>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <p class="text-slate-400 text-sm">Active Services</p>
+                <h2 class="text-4xl font-bold mt-2 text-blue-500">2</h2>
+            </div>
+        </div>
+
+        <!-- Log Terminal -->
+        <div class="bg-black border border-slate-800 rounded-2xl overflow-hidden font-mono text-sm">
+            <div class="bg-slate-900 px-4 py-2 border-b border-slate-800 flex items-center gap-2">
+                <div class="flex gap-1.5">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <span class="text-slate-500 ml-2 text-xs">Gateway System Logs</span>
+            </div>
+            <div id="logs" class="p-4 h-64 overflow-y-auto space-y-1 text-green-400">
+                <p>[11:27:01] Gateway Initialized...</p>
+                <p>[11:27:05] Service 'auth' registered.</p>
+                <p>[11:27:06] Service 'data' registered.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Connect to the real backend instead of generating random data
+        async function updateDashboard() {
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/status');
+                const data = await response.json();
+                
+                document.getElementById('req-count').textContent = data.requests_processed;
+                // Add a log entry if the count changes
+                if(window.lastReqCount !== data.requests_processed) {
+                    addLog("Routing traffic to service...");
+                    window.lastReqCount = data.requests_processed;
+                }
+            } catch (err) {
+                console.error("Gateway offline, waiting for server...");
+            }
+        }
+
+        // Run the update every 2 seconds
+        setInterval(updateDashboard, 2000);
+        window.lastReqCount = 0;
+
+        const logs = document.getElementById('logs');
+        function addLog(msg) {
+            const p = document.createElement('p');
+            const time = new Date().toLocaleTimeString();
+            p.textContent = `[${time}] ${msg}`;
+            logs.prepend(p);
+            if(logs.children.length > 10) logs.lastElementChild.remove();
+        }
+
+        setInterval(() => {
+            reqCount += Math.floor(Math.random() * 5);
+            document.getElementById('req-count').textContent = reqCount;
+            document.getElementById('latency').textContent = (Math.random() * 20).toFixed(1) + 'ms';
+            if(Math.random() > 0.7) addLog("Incoming Traffic: 200 OK");
+        }, 2000);
+
+        // Uptime Clock
+        let sec = 0;
+        setInterval(() => {
+            sec++;
+            const h = Math.floor(sec/3600).toString().padStart(2, '0');
+            const m = Math.floor((sec%3600)/60).toString().padStart(2, '0');
+            const s = (sec%60).toString().padStart(2, '0');
+            document.getElementById('uptime').textContent = `${h}:${m}:${s}`;
+        }, 1000);
+    </script>
+    <button onclick="simulateTraffic()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+  Simulate System Traffic
+</button>
+
+<script>
+async function simulateTraffic() {
+  // This sends a dummy request to your gateway every time you click
+  await fetch('http://127.0.0.1:8000/auth');
+  console.log("Traffic simulation triggered");
+}
+</script>
+</body>
+</html>
