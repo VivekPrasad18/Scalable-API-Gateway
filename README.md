@@ -1,8 +1,4 @@
-I understand—you want the entire `README.md` file content inside one clean code block so you can copy and paste it perfectly without any formatting issues like those seen in image_37a01e.png.
 
-Here is the complete, formatted `README.md` content:
-
-```markdown
 # Scalable API Gateway Platform
 
 A production-grade API Gateway built with FastAPI, designed to handle traffic routing, request logging, and telemetry in a microservices architecture. This platform serves as a centralized "Control Room" for managing service requests with low-latency monitoring.
