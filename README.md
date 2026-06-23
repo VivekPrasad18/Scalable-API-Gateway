@@ -51,8 +51,3 @@ The platform utilizes a Gateway-Pattern to decouple client-facing applications f
 
 4. Access the dashboard at http://127.0.0.1:8000/.
 
-```
-
-Would you like me to move on to helping you craft the professional resume bullet points for these two projects now?
-
-```
