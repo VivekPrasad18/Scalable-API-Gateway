@@ -1,6 +1,11 @@
+I understand—you want the entire `README.md` file content inside one clean code block so you can copy and paste it perfectly without any formatting issues like those seen in image_37a01e.png.
+
+Here is the complete, formatted `README.md` content:
+
+```markdown
 # Scalable API Gateway Platform
 
-A production-grade API Gateway built with **FastAPI**, designed to handle traffic routing, request logging, and telemetry in a microservices architecture. This platform serves as a centralized "Control Room" for managing service requests with low-latency monitoring.
+A production-grade API Gateway built with FastAPI, designed to handle traffic routing, request logging, and telemetry in a microservices architecture. This platform serves as a centralized "Control Room" for managing service requests with low-latency monitoring.
 
 ## 🚀 Key Features
 * **Request Orchestration**: Centralized routing for microservice requests, reducing complexity for frontend clients.
@@ -15,7 +20,7 @@ A production-grade API Gateway built with **FastAPI**, designed to handle traffi
 * **Communication**: RESTful API / JSON
 
 ## 🏗 System Architecture
-The platform utilizes a **Gateway-Pattern** to decouple client-facing applications from backend logic.
+The platform utilizes a Gateway-Pattern to decouple client-facing applications from backend logic.
 * **Gateway Layer**: Acts as the traffic controller, handling routing and request logging.
 * **Telemetry Layer**: Provides real-time metrics (Requests/Latency/Uptime) to a centralized monitoring dashboard.
 * **Decoupled Architecture**: Services register with the gateway independently, enabling horizontal scaling.
@@ -32,17 +37,26 @@ The platform utilizes a **Gateway-Pattern** to decouple client-facing applicatio
    git clone [https://github.com/VivekPrasad18/Scalable-API-Gateway.git](https://github.com/VivekPrasad18/Scalable-API-Gateway.git)
    cd Scalable-API-Gateway
 
-Install dependencies:
+```
+
+2. Install dependencies:
 
 ```bash
    pip install -r requirements.txt
-Run the Gateway:
+
+```
+
+3. Run the Gateway:
 
 ```bash
-   python api.py
-Access the dashboard at http://127.0.0.1:8000/.
+   python gateway.py
 
+```
 
----
+4. Access the dashboard at http://127.0.0.1:8000/.
 
-With this README now finalized, you have two high-quality, documented projects in your portfolio.
+```
+
+Would you like me to move on to helping you craft the professional resume bullet points for these two projects now?
+
+```
