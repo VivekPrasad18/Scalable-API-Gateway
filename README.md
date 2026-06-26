@@ -45,7 +45,7 @@ The platform utilizes a Gateway-Pattern to decouple client-facing applications f
 3. Run the Gateway:
 
 ```bash
-   python gateway.py
+   python api.py
 
 ```
 
